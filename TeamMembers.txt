@@ -1,0 +1,10 @@
+CSEN 702 Microprocessors — TeamXX
+
+Team number: [XX]
+
+Member 1: [Full name] | [Student ID] | [Tutorial number]
+Member 2: [Full name] | [Student ID] | [Tutorial number]
+Member 3: [Full name] | [Student ID] | [Tutorial number]
+Member 4: [Full name] | [Student ID] | [Tutorial number]
+Member 5: [Full name] | [Student ID] | [Tutorial number]
+Member 6: [Full name] | [Student ID] | [Tutorial number]

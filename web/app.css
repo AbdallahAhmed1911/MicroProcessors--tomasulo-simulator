@@ -1,0 +1,106 @@
+/* Member 6: Dark simulator workbench, cycle trace and data inspectors. */
+/* Personal tests: src/starters/member-6-gui.ts */
+:root {
+  color-scheme: dark;
+  --sans: "Anthropic Sans", "Segoe UI", system-ui, sans-serif;
+  --serif: "Anthropic Serif", Georgia, "Times New Roman", serif;
+  font: 16px/1.48 var(--sans);
+  color: #efe4de;
+  background: #151114;
+  --surface: #211a1e;
+  --raised: #372a31;
+  --stroke: #55424b;
+  --muted: #d1bcb8;
+  --accent-text: #edb7c5;
+  --wine-text: #e3c1b4;
+  --warm-text: #e3c1b4;
+  --mono: "Anthropic Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0 }
+main { max-width: 1560px; margin: auto; padding: 22px clamp(12px, 3vw, 42px) 48px }
+header {
+  color: #fff8f4;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 22px 26px; margin-bottom: 16px; border: 1px solid var(--stroke);
+  border-radius: 15px; background: linear-gradient(112deg, #050505 0%, #2d0916 44%, #610c27 77%, #8a3450 100%);
+}
+.course { color: #e3c1b4; letter-spacing: .12em; font: 700 .85rem var(--mono); margin: 0 0 8px }
+h1 { font: 400 clamp(1.8rem, 4vw, 3rem)/1.12 var(--serif); letter-spacing: -.035em; margin: 0 }
+.telemetry { display: grid; gap: 4px; color: #f7eae4; min-width: min(220px, 100%); font: .9rem var(--mono); padding: 9px 13px; border-left: 2px solid #e3c1b4; background: #240b16e8; border-radius: 4px }
+#cycle { color: #e3c1b4; font-weight: 700; font-size: 1.4rem }
+.workspace { display: grid; grid-template-columns: minmax(275px, 335px) minmax(0, 1fr); gap: 14px; align-items: start }
+.dashboard { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px }
+.wide { grid-column: 1 / -1 }
+.panel { background: var(--surface); border: 1px solid var(--stroke); border-radius: 12px; padding: 15px; min-width: 0 }
+.source-panel { border-top: 2px solid #a75469 }
+#cache-view .table-scroll { border-color: #9d7c78 }
+button#step { border-color: #97737a; background: #3c2933 }
+.trace-panel { border-top: 2px solid #9d7c78 }
+h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.25; margin: 0 0 10px }
+h2 { font-size: 1.16rem }
+h3 { font-size: 1rem }
+.heading,.tools,.controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
+.heading { justify-content: space-between; margin-bottom: 12px }
+.panel-heading { margin-bottom: 9px }
+.panel-heading h3 { margin: 0 }
+.readout { color: var(--warm-text); font: .82rem var(--mono) }
+.editor-label { display: block; color: var(--muted); font-size: .9rem; margin-bottom: 4px }
+.tools label { color: var(--muted); font-size: .88rem }
+button, select, input, textarea {
+  font: inherit; border-radius: 6px; padding: 7px 9px; color: inherit;
+  background: #191316; border: 1px solid #71545e;
+}
+select { max-width: 100% }
+textarea { display: block; width: 100%; min-height: 58px; font: .9rem/1.55 var(--mono); resize: vertical }
+#assembly { padding: 12px; color: #efe4de; tab-size: 2 }
+input[type=file] { width: 100%; max-width: 100%; font-size: .86rem }
+input::file-selector-button { color: var(--accent-text); background: #3c2933; border: 0; border-radius: 4px; padding: 3px 6px }
+button { color: #fffaf8; background: #782641; border-color: #af6073; font-weight: 700; cursor: pointer; font-size: .9rem }
+button.secondary { background: #3c2933; border-color: #9d7c78; color: #f2d4d5 }
+button:hover:enabled { filter: brightness(1.2) }
+button:disabled { opacity: .5; cursor: default }
+:focus-visible { outline: 2px solid var(--warm-text); outline-offset: 2px }
+.config,.controls { margin-top: 14px }
+.config > label { display:block; font-weight: 650; margin-bottom: 5px }
+details { margin-top: 10px; padding: 9px; border: 1px solid var(--stroke); border-radius: 7px }
+summary { cursor: pointer; font-size: .9rem; color: var(--wine-text) }
+details h3 { margin-top: 12px; font-size: .9rem }
+.params { display:grid; grid-template-columns: repeat(auto-fit,minmax(93px,1fr)); gap: 8px }
+.params input { width: 100%; margin-top: 3px }
+.params label,.seeds label { font-size: .86rem }
+.seeds label { display: block; margin: .5em 0 .2em }
+.seeds small { color:var(--muted) }
+#status { color: var(--warm-text); font: .85rem var(--mono); flex-basis: 100%; padding: 5px 0 }
+#status[data-state=running] { color: var(--accent-text) }
+#error { color: #ffadc1; font-weight: 650 }
+.table-scroll { overflow: auto; max-height: 295px; border: 1px solid var(--stroke); border-radius: 7px }
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .86rem; text-align: left }
+th,td { padding: 5px 8px; border-bottom: 1px solid #44343b }
+th { position: sticky; top: 0; z-index: 1; color: #ecd9d2; background: var(--raised) }
+td { font-family: var(--mono); overflow-wrap: anywhere }
+tbody tr:nth-child(even) { background: #2a2026 }
+#events { color: var(--muted); font: .86rem/1.5 var(--mono) }
+#events ul { margin: .4em 0; padding-left: 1.3em }
+.legend { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px }
+.legend span { padding: 2px 6px; border-radius: 4px; font: 700 .78rem/1.5 var(--mono) }
+.trace-controls, #trace-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 6px }
+.trace-controls { margin-bottom: 9px }
+#trace-jump { margin-inline: 4px }
+#trace-cycle { width: 5.2rem }
+#trace-range { margin-inline-start: auto }
+#trace th, #trace td { white-space: nowrap; text-align: center; border-right: 1px solid #44343b }
+#trace td:first-child, #trace th:first-child { text-align: left; position: sticky; left: 0; background: var(--raised) }
+#trace td:first-child { z-index: 1 }
+#trace th:first-child { z-index: 2 }
+#trace td[data-phase] { font-weight: 700 }
+[data-phase=IF], [data-phase=Q] { background: #372a31; color: #f1dcd3 }
+[data-phase=ID], [data-phase=BR] { background: #e3c1b4; color: #412129 }
+[data-phase=EX] { background: #610c27; color: #fff2ed }
+[data-phase=MEM] { background: #9d7c78; color: #efe4de }
+[data-phase=WB], [data-phase=CDB] { background: #3c2933; color: #f5cecd }
+[data-phase=FL] { background: #782641; color: #fffaf8 }
+@media(max-width: 950px) { .workspace { grid-template-columns: minmax(215px, 280px) minmax(0, 1fr) } }
+@media(max-width: 730px) { .workspace { grid-template-columns: minmax(0, 1fr) } }
+@media(max-width: 470px) { .dashboard { grid-template-columns: minmax(0, 1fr) } }

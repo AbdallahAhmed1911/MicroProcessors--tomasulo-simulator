@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- Member 6: Browser simulator layout and controls. -->
+<!-- Personal tests: src/starters/member-6-gui.ts -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSEN 702 Processor Simulator</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<main>
+  <header>
+    <div><p class="course">CSEN 702 / MICROPROCESSORS</p><h1>Processor Simulator</h1></div>
+    <div class="telemetry"><span id="cycle">Cycle 0</span><span id="position"></span></div>
+  </header>
+  <div class="workspace">
+  <section class="panel source-panel">
+    <div class="heading">
+      <h2>Program</h2>
+      <div class="tools"><button id="sample" type="button" class="secondary">Load example</button><label for="file">Open assembly file</label><input id="file" type="file" accept=".txt,.asm,.s,text/plain"></div>
+    </div>
+    <label for="assembly" class="editor-label">MIPS assembly</label>
+    <textarea id="assembly" rows="11" spellcheck="false"></textarea>
+    <div class="config">
+      <label for="mode">Execution mode</label>
+      <select id="mode"><option value="tomasulo">Tomasulo</option><option value="in-order">Regular in-order pipeline</option></select>
+      <details><summary>Latencies, stations, buffers and cache</summary>
+        <h3>Instruction latencies in cycles</h3><div class="params" id="latencies"></div>
+        <h3>Station and buffer capacities</h3><div class="params" id="stations-input"></div>
+        <h3>Data cache</h3><div class="params" id="cache-input"></div>
+      </details>
+      <details><summary>Initial registers and memory</summary>
+        <div class="seeds">
+          <label for="ireg">Integer registers <small>R1=8, one per line</small></label><textarea id="ireg" rows="3" spellcheck="false"></textarea>
+          <label for="freg">Floating-point registers <small>F4=2.5, one per line</small></label><textarea id="freg" rows="3" spellcheck="false"></textarea>
+          <label for="memory">Memory bytes <small>0=255, one address and byte per line</small></label><textarea id="memory" rows="3" spellcheck="false"></textarea>
+        </div>
+      </details>
+    </div>
+    <div class="controls">
+      <button type="button" id="reset">Initialize / reset</button>
+      <button type="button" id="step" class="secondary">Step cycle</button>
+      <button type="button" id="run" class="secondary">Run</button>
+      <span id="status" role="status">Load a program to begin.</span>
+    </div>
+    <p id="error" role="alert" hidden></p>
+  </section>
+  <section id="results" aria-labelledby="trace-title">
+    <div class="dashboard">
+      <section class="panel wide trace-panel">
+        <h2 id="trace-title">Execution timeline</h2>
+        <div id="trace-legend" class="legend" aria-label="Timeline legend"></div>
+        <div class="trace-controls">
+          <button type="button" class="secondary" id="trace-first" disabled>First</button>
+          <button type="button" class="secondary" id="trace-older" disabled>Earlier</button>
+          <button type="button" class="secondary" id="trace-newer" disabled>Later</button>
+          <button type="button" class="secondary" id="trace-latest" disabled>Latest</button>
+          <form id="trace-jump">
+            <label for="trace-cycle">Cycle</label>
+            <input type="number" id="trace-cycle" min="1" step="1" required disabled>
+            <button class="secondary" id="trace-go" disabled>Go</button>
+          </form>
+          <span id="trace-range" class="readout"></span>
+        </div>
+        <div id="trace"></div>
+      </section>
+      <section class="panel wide"><h3>Events this cycle</h3><div id="events"></div></section>
+      <section class="panel wide" id="station-panel"><div class="heading panel-heading"><h3>Reservation stations and buffers</h3><span class="readout" id="station-count"></span></div><div id="station-view"></div></section>
+      <section class="panel wide" id="pipeline-panel" hidden><h3>Pipeline stages</h3><div id="pipeline-view"></div></section>
+      <section class="panel"><h3>Integer registers</h3><div id="integer-view"></div></section>
+      <section class="panel"><h3>Floating-point registers</h3><div id="float-view"></div></section>
+      <section class="panel"><div class="heading panel-heading"><h3>Data cache</h3><span class="readout" id="cache-count"></span></div><div id="cache-view"></div></section>
+      <section class="panel"><h3>Instruction queue</h3><div id="queue-view"></div></section>
+    </div>
+  </section>
+  </div>
+</main>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
